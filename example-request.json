@@ -1,0 +1,407 @@
+{
+  "input": {
+    "workflow": {
+      "55": {
+        "inputs": {
+          "text": "perfume",
+          "image": [
+            "66",
+            0
+          ]
+        },
+        "class_type": "Segment",
+        "_meta": {
+          "title": "Segment"
+        }
+      },
+      "59": {
+        "inputs": {
+          "ckpt_name": "sdxl/Juggernaut-XL_v9_RunDiffusionPhoto_v2.safetensors"
+        },
+        "class_type": "CheckpointLoaderSimple",
+        "_meta": {
+          "title": "CheckpointLoaderSimple"
+        }
+      },
+      "60": {
+        "inputs": {
+          "control_net_name": "sdxl/controlnet-union-sdxl-1.0/diffusion_pytorch_model_promax.safetensors"
+        },
+        "class_type": "ControlNetLoader",
+        "_meta": {
+          "title": "ControlNetLoader"
+        }
+      },
+      "61": {
+        "inputs": {
+          "text": "repaint",
+          "control_net": [
+            "60",
+            0
+          ]
+        },
+        "class_type": "SetUnionControlNetType",
+        "_meta": {
+          "title": "SetUnionControlNetType"
+        }
+      },
+      "62": {
+        "inputs": {
+          "text": [
+            "80",
+            0
+          ],
+          "clip": [
+            "59",
+            1
+          ]
+        },
+        "class_type": "CLIPTextEncode",
+        "_meta": {
+          "title": "CLIPTextEncode"
+        }
+      },
+      "65": {
+        "inputs": {
+          "value": 0,
+          "pixels": [
+            "71",
+            0
+          ],
+          "vae": [
+            "59",
+            2
+          ],
+          "mask": [
+            "55",
+            1
+          ]
+        },
+        "class_type": "VAEEncodeForInpaint",
+        "_meta": {
+          "title": "VAEEncodeForInpaint"
+        }
+      },
+      "66": {
+        "inputs": {},
+        "class_type": "Reroute",
+        "_meta": {
+          "title": "Reroute"
+        }
+      },
+      "67": {
+        "inputs": {
+          "seed": 181902321647607,
+          "steps": 40,
+          "cfg": 7,
+          "sampler_name": "dpmpp_2m_sde",
+          "scheduler": "karras",
+          "denoise": 1,
+          "model": [
+            "59",
+            0
+          ],
+          "positive": [
+            "89",
+            0
+          ],
+          "negative": [
+            "89",
+            1
+          ],
+          "latent_image": [
+            "65",
+            0
+          ]
+        },
+        "class_type": "KSampler",
+        "_meta": {
+          "title": "KSampler"
+        }
+      },
+      "68": {
+        "inputs": {
+          "samples": [
+            "67",
+            0
+          ],
+          "vae": [
+            "59",
+            2
+          ]
+        },
+        "class_type": "VAEDecode",
+        "_meta": {
+          "title": "VAEDecode"
+        }
+      },
+      "70": {
+        "inputs": {
+          "images": [
+            "68",
+            0
+          ]
+        },
+        "class_type": "PreviewImage",
+        "_meta": {
+          "title": "PreviewImage"
+        }
+      },
+      "71": {
+        "inputs": {
+          "value": 1,
+          "image": [
+            "66",
+            0
+          ],
+          "mask": [
+            "55",
+            1
+          ]
+        },
+        "class_type": "ImageAndMaskPreview",
+        "_meta": {
+          "title": "ImageAndMaskPreview"
+        }
+      },
+      "78": {
+        "inputs": {
+          "image": "magnifics_upscale-GwayiMGC6vKZDeU0Dm03-fdsa.png"
+        },
+        "class_type": "LoadImage",
+        "_meta": {
+          "title": "LoadImage"
+        }
+      },
+      "79": {
+        "inputs": {
+          "text": [
+            "80",
+            1
+          ],
+          "clip": [
+            "59",
+            1
+          ]
+        },
+        "class_type": "CLIPTextEncode",
+        "_meta": {
+          "title": "CLIPTextEncode"
+        }
+      },
+      "80": {
+        "inputs": {
+          "text": "feminine dessing table, mirror, the perfume bottle placed, other beauty products, large mirror, a glass vase with rose,"
+        },
+        "class_type": "SDXLPromptStyler",
+        "_meta": {
+          "title": "SDXLPromptStyler"
+        }
+      },
+      "87": {
+        "inputs": {
+          "images": [
+            "88",
+            0
+          ]
+        },
+        "class_type": "PreviewImage",
+        "_meta": {
+          "title": "PreviewImage"
+        }
+      },
+      "88": {
+        "inputs": {
+          "text": "DepthAnythingPreprocessor",
+          "image": [
+            "78",
+            0
+          ]
+        },
+        "class_type": "AIO_Preprocessor",
+        "_meta": {
+          "title": "AIO_Preprocessor"
+        }
+      },
+      "89": {
+        "inputs": {
+          "value": 0.6000000000000001,
+          "positive": [
+            "100",
+            0
+          ],
+          "negative": [
+            "100",
+            1
+          ],
+          "control_net": [
+            "90",
+            0
+          ],
+          "image": [
+            "88",
+            0
+          ],
+          "vae": [
+            "59",
+            2
+          ]
+        },
+        "class_type": "ControlNetApplyAdvanced",
+        "_meta": {
+          "title": "ControlNetApplyAdvanced"
+        }
+      },
+      "90": {
+        "inputs": {
+          "control_net_name": "sdxl/controlnet-union-sdxl-1.0/diffusion_pytorch_model_promax.safetensors"
+        },
+        "class_type": "ControlNetLoader",
+        "_meta": {
+          "title": "ControlNetLoader"
+        }
+      },
+      "91": {
+        "inputs": {
+          "seed": 726533373956649,
+          "steps": 40,
+          "cfg": 3,
+          "sampler_name": "dpmpp_2m",
+          "scheduler": "beta",
+          "denoise": 0.3500000000000001,
+          "model": [
+            "59",
+            0
+          ],
+          "positive": [
+            "89",
+            0
+          ],
+          "negative": [
+            "89",
+            1
+          ],
+          "latent_image": [
+            "92",
+            0
+          ]
+        },
+        "class_type": "KSampler",
+        "_meta": {
+          "title": "KSampler"
+        }
+      },
+      "92": {
+        "inputs": {
+          "pixels": [
+            "95",
+            0
+          ],
+          "vae": [
+            "59",
+            2
+          ]
+        },
+        "class_type": "VAEEncode",
+        "_meta": {
+          "title": "VAEEncode"
+        }
+      },
+      "93": {
+        "inputs": {
+          "samples": [
+            "91",
+            0
+          ],
+          "vae": [
+            "59",
+            2
+          ]
+        },
+        "class_type": "VAEDecode",
+        "_meta": {
+          "title": "VAEDecode"
+        }
+      },
+      "94": {
+        "inputs": {
+          "model_name": "RealESRGAN_x4plus.pth"
+        },
+        "class_type": "UpscaleModelLoader",
+        "_meta": {
+          "title": "UpscaleModelLoader"
+        }
+      },
+      "95": {
+        "inputs": {
+          "text": "lanczos",
+          "image": [
+            "97",
+            0
+          ]
+        },
+        "class_type": "ImageScaleBy",
+        "_meta": {
+          "title": "ImageScaleBy"
+        }
+      },
+      "96": {
+        "inputs": {
+          "images": [
+            "93",
+            0
+          ]
+        },
+        "class_type": "PreviewImage",
+        "_meta": {
+          "title": "PreviewImage"
+        }
+      },
+      "97": {
+        "inputs": {
+          "upscale_model": [
+            "94",
+            0
+          ],
+          "image": [
+            "68",
+            0
+          ]
+        },
+        "class_type": "ImageUpscaleWithModel",
+        "_meta": {
+          "title": "ImageUpscaleWithModel"
+        }
+      },
+      "100": {
+        "inputs": {
+          "value": 0.6000000000000001,
+          "positive": [
+            "62",
+            0
+          ],
+          "negative": [
+            "79",
+            0
+          ],
+          "control_net": [
+            "61",
+            0
+          ],
+          "image": [
+            "71",
+            0
+          ],
+          "vae": [
+            "59",
+            2
+          ]
+        },
+        "class_type": "ControlNetApplyAdvanced",
+        "_meta": {
+          "title": "ControlNetApplyAdvanced"
+        }
+      }
+    }
+  }
+}
