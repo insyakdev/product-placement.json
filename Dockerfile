@@ -11,6 +11,8 @@ RUN comfy node install --exit-on-fail sdxl_prompt_styler
 # download models into comfyui
 RUN comfy model download --url https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth --relative-path models/upscale_models --filename RealESRGAN_x4plus.pth
 RUN comfy model download --url https://huggingface.co/xinsir/controlnet-union-sdxl-1.0/resolve/main/diffusion_pytorch_model_promax.safetensors --relative-path models/controlnet/sdxl/controlnet-union-sdxl-1.0 --filename diffusion_pytorch_model_promax.safetensors
+RUN comfy model download --url https://huggingface.co/RunDiffusion/Juggernaut-XL-v9/resolve/main/Juggernaut-XL_v9_RunDiffusionPhoto_v2.safetensors --relative-path models/checkpoints/sdxl --filename Juggernaut-XL_v9_RunDiffusionPhoto_v2.safetensors
+
 # RUN # Could not find URL for sdxl/Juggernaut-XL_v9_RunDiffusionPhoto_v2.safetensors
 
 # copy all input data (like images or videos) into comfyui (uncomment and adjust if needed)
